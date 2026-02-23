@@ -1,0 +1,32 @@
+package Models;
+
+// Clase base genérica para todos los productos
+public abstract class Producto {
+
+    private int id;
+    private String nombre;
+    private double precio;
+
+    public Producto(int id, String nombre, double precio) {
+        this.id = id;
+        this.nombre = nombre;
+        this.precio = precio;
+    }
+
+    public int getId() { return id; }
+    public String getNombre() { return nombre; }
+    public double getPrecio() { return precio; }
+
+    public void setId(int id) { this.id = id; }
+    public void setNombre(String nombre) { this.nombre = nombre; }
+    public void setPrecio(double precio) { this.precio = precio; }
+
+    // Método abstracto para que cada subclase muestre su tipo
+    public abstract String getTipo();
+
+    @Override
+    public String toString() {
+        return "[" + getTipo() + "] ID: " + id + " | Nombre: " + nombre + " | Precio: $" + precio;
+    }
+}
+
